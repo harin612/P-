@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>책의 결 — 단어와 사진으로 고르는 다음 책</title>
+    <meta
+      name="description"
+      content="단어나 사진처럼 짧은 단서로 책을 고르고, 줄거리와 분위기, 구매처와 독서모임까지 이어 주는 프로그램."
+    />
+    <link rel="stylesheet" href="css/style.css?v=21" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="./추천.html">
+        <span class="seal">📚</span>
+        <span>
+          <strong>책갈피</strong>
+          <em>지금 당신의 기분이나 상황 사이에 딱 맞는 한 권</em>
+        </span>
+      </a>
+      <p class="shelf-count" id="shelf-count"></p>
+    </header>
+
+    <main>
+      <div class="home" id="finder">
+        <section class="hero">
+          <h1>오늘의 기분은 어떠신가요?<br><span class="hero-sub">딱 맞는 책을 당신의 책장에 꽂아드립니다.</span></h1>
+        </section>
+
+        <section class="composer" aria-label="책 찾기">
+          <form id="search-form">
+            <div class="query-row" id="query-row">
+              <button class="add-photo" type="button" id="add-photo" aria-label="사진 올리기">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8.2 6.2 9.4 4.5h5.2l1.2 1.7H19a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 5 6.2h3.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12.6" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </button>
+              <div class="query-photo" id="preview" hidden>
+                <div class="query-photo-frame" id="photo-frame">
+                  <img id="preview-img" alt="올린 사진 미리보기" />
+                  <button class="photo-remove" type="button" id="clear-photo" aria-label="사진 빼기">X</button>
+                </div>
+                <p class="photo-keywords" id="photo-keywords" hidden></p>
+              </div>
+              <textarea
+                id="query"
+                name="query"
+                rows="5"
+                maxlength="240"
+                placeholder="무엇이든 작성해 보세요."
+                aria-label="단어, 기분, 상황"
+                autocomplete="off"
+              ></textarea>
+            </div>
+            <p class="form-note" id="form-note" role="status" hidden>
+              <span class="spinner" id="spinner" hidden></span>
+              <span id="form-note-text"></span>
+            </p>
+            <p class="keyword-label">오늘의 인기 키워드</p>
+            <div class="chips" id="example-chips"></div>
+            <button class="primary" type="submit">책 고르기</button>
+            <input id="file" type="file" accept="image/*" hidden />
+          </form>
+
+          <div
+            class="dropzone"
+            id="dropzone"
+            tabindex="0"
+            role="button"
+            aria-label="분위기 사진 올리기"
+          >
+          </div>
+        </section>
+      </div>
+
+      <section class="stage" id="stage" hidden>
+        <div class="stage-head">
+          <h2 id="stage-title">추천 책 목록</h2>
+          <p id="stage-caption"></p>
+        </div>
+        <div class="results" id="results"></div>
+        <article class="detail" id="detail" hidden></article>
+        <button class="redo-box" type="button" id="back-to-search">다시 고르기</button>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/library-books.js"></script>
+    <script src="js/sangju-books.js"></script>
+    <script src="js/catalog-books.js?v=4"></script>
+    <script src="js/bestseller-books.js?v=1"></script>
+    <script src="js/recommend.js?v=8"></script>
+    <script src="js/results.js?v=14"></script>
+    <script src="js/app.js?v=14"></script>
+    <script>
+      document.getElementById("back-to-search").addEventListener("click", function () {
+        if (window.stopBookSound) window.stopBookSound();
+        if (window.clearFinder) window.clearFinder();
+        document.getElementById("stage").hidden = true;
+        document.getElementById("finder").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>

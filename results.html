@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>추천 책 목록 — 책의 결</title>
+    <link rel="stylesheet" href="css/style.css?v=21" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="./">
+        <span class="seal">📚</span>
+        <span>
+          <strong>책갈피</strong>
+          <em>지금 당신의 기분이나 상황 사이에 딱 맞는 한 권</em>
+        </span>
+      </a>
+      <a class="text-btn back-link" href="./">다시 고르기</a>
+    </header>
+
+    <main>
+      <section class="stage" id="stage">
+        <div class="stage-head">
+          <h2 id="stage-title">추천 책 목록</h2>
+          <p id="stage-caption"></p>
+        </div>
+        <div class="results" id="results"></div>
+        <article class="detail" id="detail" hidden></article>
+        <a class="redo-box" href="./">다시 고르기</a>
+      </section>
+    </main>
+
+    <script src="js/books.js"></script>
+    <script src="js/library-books.js"></script>
+    <script src="js/sangju-books.js"></script>
+    <script src="js/catalog-books.js?v=4"></script>
+    <script src="js/bestseller-books.js?v=1"></script>
+    <script src="js/recommend.js?v=8"></script>
+    <script src="js/results.js?v=14"></script>
+  </body>
+</html>

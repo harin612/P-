@@ -1,0 +1,2 @@
+var SANGJU_BOOKS = [];
+BOOKS = BOOKS.concat(SANGJU_BOOKS);

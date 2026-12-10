@@ -1,0 +1,2 @@
+var LIBRARY_BOOKS = [];
+BOOKS = BOOKS.concat(LIBRARY_BOOKS);
