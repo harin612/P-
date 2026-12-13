@@ -39,7 +39,7 @@
 
 | 항목 | 출처 및 활용 도구 |
 | --- | --- |
-| 도서 정보 | Kakao API, 알라딘 API |
+| 도서 정보 | 알라딘 API |
 | 이미지 생성 | ChatGPT |
 | BGM 생성 | ChatGPT |
 | 아이디어 구체화 | Claude |
